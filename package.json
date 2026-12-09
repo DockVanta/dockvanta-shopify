@@ -1,0 +1,54 @@
+{
+  "name": "@dockvanta/shopify",
+  "version": "0.1.0",
+  "description": "Official TypeScript and Node.js Shopify connector for DockVanta WMS Public API v1, Admin API, HMAC-SHA256 webhooks, and GDPR compliance handlers.",
+  "license": "MIT",
+  "author": "DockVanta <support@dockvanta.com>",
+  "homepage": "https://dockvanta.com/integrations/shopify/",
+  "repository": "github:DockVanta/dockvanta-shopify",
+  "bugs": {
+    "url": "https://github.com/DockVanta/dockvanta-shopify/issues",
+    "email": "support@dockvanta.com"
+  },
+  "keywords": [
+    "dockvanta",
+    "wms",
+    "warehouse-management",
+    "shopify",
+    "shopify-app",
+    "ecommerce",
+    "inventory",
+    "webhooks",
+    "gdpr"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "shopify.app.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true });\"",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-package-markers.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,43 @@
+# DockVanta Connect — Shopify App Configuration Template
+# Learn more: https://dockvanta.com/integrations/shopify/
+
+client_id = "YOUR_SHOPIFY_CLIENT_ID"
+name = "DockVanta Connect"
+handle = "dockvanta-connect"
+application_url = "https://your-connector.example.com/shopify"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-01"
+
+  [[webhooks.subscriptions]]
+  topics = [
+    "orders/create",
+    "orders/updated",
+    "orders/cancelled",
+    "app/uninstalled"
+  ]
+  uri = "https://your-connector.example.com/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [
+    "customers/data_request",
+    "customers/redact",
+    "shop/redact"
+  ]
+  uri = "https://your-connector.example.com/webhooks/shopify/gdpr"
+
+[access_scopes]
+scopes = "read_orders,write_orders,read_fulfillments,write_fulfillments,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders,read_assigned_fulfillment_orders,write_assigned_fulfillment_orders,read_inventory,write_inventory,read_products,read_locations"
+
+[auth]
+redirect_urls = [
+  "https://your-connector.example.com/shopify/auth/callback"
+]
+
+[pos]
+embedded = false
